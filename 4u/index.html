@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>4U – FORYOU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Palette accessibile: viola e rosso ad alto contrasto (WCAG AA/AAA su bianco),
+   lo stato non è mai affidato al solo colore: sempre icona + testo + bordo. */
+:root{
+ --p:#4A1D7A;--p2:#6A3DA8;--pl:#F1EAFA;--pll:#F8F5FC;
+ --r:#B0123B;--rl:#FCE8ED;
+ --ink:#1C1426;--mut:#5A5068;--line:#E3DCEC;--bg:#FBFAFD;--card:#fff;
+ --ok:#0E6E55;--warn:#8A5A00;--info:#1D5FA8;
+ --rad:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{height:100%}
+body{font-family:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#E9E3F1;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:16px;line-height:1.45}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+#phone{width:390px;height:844px;max-height:96vh;background:var(--bg);border-radius:46px;box-shadow:0 0 0 11px #17111F,0 24px 60px rgba(40,10,70,.35);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media (max-width:500px){body{background:var(--bg)}#phone{width:100vw;height:100%;max-height:none;border-radius:0;box-shadow:none}}
+#app{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* barra */
+.bar{display:flex;align-items:center;gap:10px;padding:48px 16px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.bar h1{font-size:18px;flex:1;font-weight:700;color:var(--ink);text-align:center}
+.ib{width:44px;height:44px;border:1px solid var(--line);background:#fff;color:var(--p);border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ib:hover{background:var(--pll)}
+.sp{width:44px}
+.logo-s{font-weight:700;font-size:16px;color:#fff;background:var(--p);border-radius:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;user-select:none;cursor:pointer}
+.body{flex:1;overflow-y:auto;padding:20px 18px 32px}
+.eyebrow{font-size:14px;color:var(--mut);text-align:center;margin-bottom:6px}
+.title{font-size:24px;font-weight:700;text-align:center;margin:0 0 20px;line-height:1.2}
+.h2{font-size:16px;font-weight:700;margin:22px 0 10px}
+.muted{color:var(--mut);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+/* età */
+.sq{aspect-ratio:1/1;border-radius:20px;background:#fff;border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:10px;position:relative;transition:border-color .15s,background .15s}
+.sq b{font-size:20px}.sq span{font-size:14px;color:var(--mut);margin-top:4px}
+.sq:hover{border-color:var(--p2)}
+.sq.sel{background:var(--pl);border:3px solid var(--p)}
+.sq .chk{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;display:none;align-items:center;justify-content:center}
+.sq.sel .chk{display:flex}.sq .chk svg{width:16px;height:16px;stroke-width:3}
+/* riquadri home */
+.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font-weight:700;font-size:14px;letter-spacing:.2px;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(40,10,70,.05);transition:.15s}
+.tile:hover{border-color:var(--p2);box-shadow:0 6px 18px rgba(74,29,122,.12)}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tile.hl{background:var(--p);color:#fff;border-color:var(--p)}.tile.hl .ic{background:rgba(255,255,255,.16);color:#fff}
+.tile:active,.sq:active,.btn:active{transform:scale(.98)}
+/* bottoni */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;min-height:52px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--p);color:#fff;margin-top:12px;text-decoration:none}
+.btn:hover{background:#3B145F}
+.btn.red{background:var(--r)}.btn.red:hover{background:#8E0E2F}
+.btn.sec{background:#fff;color:var(--p);border:2px solid var(--p)}
+.btn.lt{background:var(--pl);color:var(--p)}
+.btn.link{background:none;color:var(--p);text-decoration:underline;min-height:44px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.in{width:100%;min-height:52px;padding:13px 14px;border-radius:12px;border:2px solid #CFC5DC;font-size:16px;margin-top:8px;background:#fff;color:var(--ink)}
+.in:focus{outline:none;border-color:var(--p)}
+label.lb{display:block;font-size:14px;font-weight:700;margin-top:14px;color:var(--ink)}
+textarea.in{min-height:120px;resize:none}
+/* card */
+.card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line)}
+.card h3{font-size:16px;margin-bottom:4px}.card p{font-size:14px;color:var(--mut)}
+.meta{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--p);margin-bottom:6px}
+.meta svg{width:16px;height:16px}
+.src{display:inline-flex;align-items:center;gap:4px;color:var(--p);font-size:13px;font-weight:700;margin-top:8px;text-decoration:underline}
+.src svg{width:14px;height:14px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--pl);color:var(--p)}
+.badge.red{background:var(--rl);color:var(--r)}
+.row{display:flex;align-items:center;gap:10px}
+.spid{background:#0B5CAD}.spid:hover{background:#08477F}
+.consent{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px;margin-top:12px;border:2px solid var(--line)}
+.consent p{font-size:15px;flex:1}
+.consent .btn{width:auto;margin:0;padding:10px 14px;min-height:44px;font-size:15px}
+.consent.on{border-color:var(--p);background:var(--pll)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin:22px 0 4px}.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--p2);border-radius:16px;padding:26px 14px;text-align:center;background:var(--pll);cursor:pointer;color:var(--p);font-weight:700;margin-top:10px}
+.drop small{font-weight:400;color:var(--mut);font-size:13px}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid var(--line)}
+.file .fi{width:40px;height:40px;border-radius:10px;background:var(--rl);color:var(--r);display:flex;align-items:center;justify-content:center}
+.file div{flex:1;overflow:hidden}.file .fi{flex:none;width:40px}.file b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file small{color:var(--mut);font-size:13px}
+.file button{border:0;background:none;color:var(--p);font-weight:700;font-size:14px;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline}
+/* profili */
+.prof{display:flex;flex-direction:column;align-items:center;cursor:pointer;background:none;border:0;color:var(--ink)}
+.prof .box{width:100%;aspect-ratio:1/1;border-radius:22px;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.15s}
+.prof:hover .box{border-color:var(--p)}
+.prof b{margin-top:8px;font-size:17px}.prof span{font-size:13px;color:var(--mut)}
+.plus{width:64px;height:64px;border-radius:50%;border:3px solid var(--p);color:var(--p);display:flex;align-items:center;justify-content:center;margin:26px auto 4px;cursor:pointer;background:#fff}
+.plus svg{width:30px;height:30px;stroke-width:2.5}
+/* umore */
+.emo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.emo button{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font-size:15px;font-weight:700}
+.emo button:hover{border-color:var(--p)}
+.face{width:64px;height:64px}
+.emo button .face{width:96px;height:96px}.emo button{padding:22px 8px}
+.x{position:absolute;top:50px;right:16px;z-index:5}
+/* chat */
+.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--pll)}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.msg.ai{background:#fff;align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.me{background:var(--p);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--p);margin-bottom:-4px}
+.who i{width:26px;height:26px;border-radius:8px;background:var(--p);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:11px}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--p);color:var(--p);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer;text-align:left;min-height:56px}
+.opt:hover{background:var(--pl)}
+.opt .oi{width:36px;height:36px;border-radius:10px;background:var(--pl);display:flex;align-items:center;justify-content:center;flex:none}
+.chatin{display:flex;gap:8px;padding:10px 12px 26px;background:#fff;border-top:1px solid var(--line)}
+.chatin input{flex:1;border:2px solid #CFC5DC;border-radius:24px;padding:0 16px;font-size:16px;min-height:48px}
+.chatin button{border:0;background:var(--p);color:#fff;border-radius:50%;width:48px;height:48px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chatin .micb{background:#fff;color:var(--p);border:2px solid var(--p)}
+.chatin .micb.on{background:var(--r);color:#fff;border-color:var(--r);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(176,18,59,.5)}100%{box-shadow:0 0 0 14px rgba(176,18,59,0)}}
+.typing{display:inline-flex;gap:4px}.typing span{width:7px;height:7px;border-radius:50%;background:var(--p2);animation:bl 1s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+/* calendario */
+.cal{background:#fff;border-radius:16px;padding:12px;border:1px solid var(--line)}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:14px}
+.cal .w{color:var(--mut);font-size:12px;font-weight:700;padding:4px 0}
+.cal .d{padding:8px 0 12px;border-radius:10px;cursor:pointer;position:relative;border:2px solid transparent}
+.cal .d:hover{background:var(--pll)}
+.cal .d.t{border-color:var(--p)}
+.cal .d.s{background:var(--p);color:#fff}
+.cal .d .dots{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:center;gap:2px}
+.cal .d .dots i{width:5px;height:5px;border-radius:50%}
+.seg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:46px;padding:8px 10px;border-radius:12px;border:2px solid #CFC5DC;background:#fff;font-weight:700;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+.seg button.on{background:var(--pl);border-color:var(--p);color:var(--p)}
+.seg button svg{width:18px;height:18px}
+/* notifiche */
+/* barra di stato del telefono */
+#sbar{position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0;font-size:15px;font-weight:700;z-index:40;pointer-events:none;color:var(--ink)}
+#sbar .r{display:flex;gap:6px;align-items:center}
+#sbar svg{height:12px}
+@media (max-width:500px){#sbar{display:none}}
+/* notifica in stile sistema (banner del telefono) */
+#notif{position:absolute;top:-180px;left:8px;right:8px;z-index:50;border-radius:22px;padding:12px 14px 12px 12px;background:rgba(246,244,249,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(28,20,38,.35);transition:top .5s cubic-bezier(.2,.9,.3,1.1);cursor:pointer;display:flex;gap:12px;align-items:flex-start;overflow:hidden}
+#notif.show{top:42px}
+#notif::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--nc)}
+#notif .app{width:40px;height:40px;border-radius:10px;background:var(--p);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none;position:relative;margin-left:4px}
+#notif .app i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--nc);border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff}
+#notif .app i svg{width:12px;height:12px;stroke-width:2.6}
+#notif .hd{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:2px}
+#notif .tt{font-size:13px;font-weight:700;color:var(--nt);display:flex;align-items:center;gap:6px}
+#notif .tt::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--nc)}
+#notif b{font-size:15px;display:block;line-height:1.3;color:var(--ink)}
+#notif .tx{flex:1}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.legend div{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.legend i{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff}.legend i svg{width:14px;height:14px}
+/* splash */
+#splash{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,#6A3DA8 0%,#4A1D7A 55%,#2E0F50 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;color:#fff;transition:opacity .6s}
+#splash .lg{font-size:92px;font-weight:700;border:5px solid #fff;border-radius:34px;padding:2px 30px;letter-spacing:-2px;animation:pop .9s ease;position:relative}
+#splash .lg::after{content:"";position:absolute;right:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:var(--r);border:4px solid #fff}
+#splash .sub{margin-top:22px;font-size:20px;letter-spacing:9px;font-weight:700;animation:fade 1.4s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{0%,40%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* varie */
+#map{height:340px;position:relative;border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
+.mun{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mun button{border:2px solid var(--p2);background:#fff;color:var(--p);border-radius:20px;min-height:40px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.mun button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.faces{display:flex;justify-content:space-between;gap:6px;margin:12px 0}
+.faces button{flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--mut)}
+.faces button.on{border:3px solid var(--p);background:var(--pl);color:var(--p)}
+.faces .face{width:40px;height:40px}
+.prov{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer;border:2px solid var(--line);font-weight:700;width:100%;font-size:16px;color:var(--ink);min-height:56px}
+.prov:hover{border-color:#0B5CAD}
+.prov i{font-style:normal;width:36px;height:36px;border-radius:10px;background:#0B5CAD;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ok{text-align:center;padding:24px 6px 6px}
+.okic{width:76px;height:76px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.okic svg{width:38px;height:38px;stroke-width:2.5}
+.slot{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;border-radius:10px;border:2px solid var(--p2);margin:4px 4px 0 0;cursor:pointer;font-weight:700;color:var(--p);font-size:14px;background:#fff}
+.slot.on{background:var(--p);color:#fff;border-color:var(--p)}
+.doc{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line)}
+.av{width:56px;height:56px;border-radius:50%;background:var(--pl);color:var(--p);display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;font-size:18px}
+.toast{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:24px;font-size:15px;z-index:60;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.toast svg{width:18px;height:18px}
+.modal{position:absolute;inset:0;background:rgba(28,20,38,.5);z-index:70;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:22px 20px 34px;max-height:80%;overflow:auto}
+.paper{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;font-size:14px;line-height:1.6;background:var(--pll)}
+.hello{background:var(--p);color:#fff;border-radius:20px;padding:18px;margin-bottom:16px;display:flex;gap:14px;align-items:center}
+.hello .av{background:rgba(255,255,255,.16);color:#fff}
+.hello b{font-size:18px;display:block}.hello span{font-size:14px;opacity:.9}
+.next{background:#fff;border:1px solid var(--line);border-left:6px solid var(--r);border-radius:14px;padding:12px 14px;margin-bottom:16px;cursor:pointer}
+.search{display:flex;align-items:center;gap:8px;margin:12px 16px 4px;background:#fff;border:2px solid #CFC5DC;border-radius:14px;padding:0 12px;min-height:52px}
+.search:focus-within{border-color:var(--p)}
+.search span{color:var(--p);display:flex}
+.search input{flex:1;border:0;font-size:16px;outline:none;background:none;min-height:48px;color:var(--ink)}
+.letter{position:sticky;top:-8px;background:var(--bg);font-weight:700;color:var(--p);font-size:15px;padding:10px 4px 4px;border-bottom:2px solid var(--pl);z-index:1}
+.vrow{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:0;border-bottom:1px solid var(--line);padding:0 6px;min-height:52px;font-size:16px;color:var(--ink);cursor:pointer;text-align:left}
+.vrow:hover{background:var(--pll)}.vrow svg{color:var(--mut)}
+.ml{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:700;font-size:10px}.ml::before{display:none}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="splash" aria-label="4U FORYOU"><div class="lg">4U</div><div class="sub">FORYOU</div></div>
+  <div id="sbar"><span id="clock">9:41</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
+  <div id="notif" role="status" aria-live="polite"></div>
+  <div id="app"></div>
+</div>
+<script>
+{
+/* ================= ICONE (SVG lineari) ================= */
+const IC={
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+hospital:'<path d="M3 21h18M5 21V8l7-4 7 4v13M10 21v-5h4v5M12 8v4M10 10h4"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+steth:'<path d="M6 3v5a5 5 0 0010 0V3"/><path d="M11 13v2a5 5 0 0010 0v-3"/><circle cx="21" cy="10" r="2"/>',
+syringe:'<path d="M18 2l4 4M17 7l3-3M19 9L9 19l-4 1 1-4L16 6zM13 9l2 2M10 12l2 2"/>',
+pin:'<path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+file:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+back:'<path d="M15 18l-6-6 6-6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',
+send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/>',
+phone:'<path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/>',
+swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+check:'<path d="M20 6L9 17l-5-5"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+upload:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+heart:'<path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z"/>',
+people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 5 2.2 5 5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+pill:'<path d="M10.5 3.5a5 5 0 017 7l-7 7a5 5 0 01-7-7z"/><path d="M7 7l7 7"/>',
+ext:'<path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+chevr:'<path d="M9 18l6-6-6-6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4M8 22h8"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+/* volti accessibili: 0 distrutto … 4 molto felice */
+const FACE=(l)=>{const m=['M8 17.5q4-4.5 8 0','M8.5 16.5q3.5-2.6 7 0','M8.5 15.5h7','M8.5 14.5q3.5 3 7 0','M7.5 13.5q4.5 5.5 9 0z'][l];
+ const eyes=l===0?'<path d="M7.8 9.2l2.4 1.6M16.2 9.2l-2.4 1.6"/>':'<circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>';
+ const col=['#B0123B','#7A3E9D','#5A5068','#4A1D7A','#4A1D7A'][l];
+ return `<svg class="face" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="${l===0?'#FCE8ED':'#F1EAFA'}"/>${eyes}<path d="${m}" ${l===4?'fill="'+col+'"':''}/>${l===0?'<path d="M16.6 12.5c.6 1 .9 1.6.9 2a.9.9 0 01-1.8 0c0-.4.3-1 .9-2z" fill="#1D5FA8" stroke="none"/>':''}</svg>`};
+let avN=0;
+const AVATAR=(g,s=72)=>{if(g!=='F'&&g!=='M')return OMINO(s);const id='av'+(avN++);const skin='#F2D3C2',hair=g==='F'?'#5A3726':'#2F231C',shirt=g==='F'?'#B0123B':'#4A1D7A';
+ return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${id})"><rect width="64" height="64" fill="#EDE4F7"/>${g==='F'?`<path d="M17 31c0-13 7-21 15-21s15 8 15 21v17H17z" fill="${hair}"/>`:''}<path d="M8 68c0-18 10.7-31 24-31s24 13 24 31z" fill="${shirt}"/><ellipse cx="32" cy="26" rx="10.5" ry="11.5" fill="${skin}"/>${g==='F'?`<path d="M21 25c1-8 6-12 11-12s10 4 11 12c-5-1-9-4-11-8-2 4-6 7-11 8z" fill="${hair}"/>`:`<path d="M21 24c0-8 5-12 11-12s11 4 11 12c-2-4-6-6-11-6s-9 2-11 6z" fill="${hair}"/>`}<circle cx="28" cy="27" r="1.3" fill="#2B1B14"/><circle cx="36" cy="27" r="1.3" fill="#2B1B14"/><path d="M28.5 31.5q3.5 2.6 7 0" fill="none" stroke="#9A4A3A" stroke-width="1.4" stroke-linecap="round"/></g></svg>`};
+/* avatar neutro (testa e spalle) finché nome e sesso non sono scelti */
+const OMINO=(s=72)=>{const id='av'+(avN++);return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${id})"><rect width="64" height="64" fill="#EDE4F7"/><path d="M8 68c0-18 10.7-32 24-32s24 14 24 32z" fill="#A58FC6"/><circle cx="32" cy="24" r="12.5" fill="#A58FC6"/></g></svg>`};
+
+/* ================= STATO ================= */
+const KEY='4u_state_v2';
+let LS=null;try{LS=window.localStorage;LS.getItem('x')}catch(e){LS=null}
+let S=null;try{S=JSON.parse(LS&&LS.getItem(KEY)||'null')}catch(e){}
+S=S||{profiles:[],active:null};
+const save=()=>{try{LS&&LS.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const wipe=()=>{try{LS&&LS.removeItem(KEY)}catch(e){}};
+const blobs={};let draft={};
+const P=()=>S.profiles.find(p=>p.id===S.active);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app'),phone=document.getElementById('phone');
+const FASCE={bambino:['Bambino','0-13 anni'],ragazzo:['Ragazzo','14-28 anni'],adulto:['Adulto','29-59 anni'],over:['Over','60 anni e più']};
+
+/* ================= DATE ================= */
+const today=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const inMin=m=>hm(new Date(Date.now()+m*60000));
+const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const dayLbl=n=>n===0?'Oggi':n===1?'Domani':cap(`${GG[addD(n).getDay()]} ${addD(n).getDate()} ${MM[addD(n).getMonth()]}`);
+const fmt=s=>{const d=new Date(s+'T00:00');return `${d.getDate()} ${MM[d.getMonth()]} ${d.getFullYear()}`};
+
+/* ================= ROUTER ================= */
+let stack=[];
+function go(name,arg,opts={}){if(opts.reset)stack=[];if(!stack.length||stack[stack.length-1].name!==name)stack.push({name,arg});render(name,arg)}
+function back(){stack.pop();const t=stack[stack.length-1];if(t)render(t.name,t.arg);else go(P()?'home':'seleziona',null,{reset:true})}
+function bar(title,{back:b=true,right=''}={}){return `<div class="bar">${b?`<button class="ib" onclick="back()" aria-label="Indietro">${ic('back')}</button>`:'<div class="sp"></div>'}<h1>${title}</h1>${right||'<div class="sp"></div>'}</div>`}
+function render(n,a){curScr=n;if(n==='home')startDemoSeq();app.innerHTML=SCR[n](a);const b=app.querySelector('.body');if(b)b.scrollTop=0;(AFTER[n]||(()=>{}))(a);bindLogo()}
+function toast(t,i='check'){const e=document.createElement('div');e.className='toast';e.innerHTML=ic(i)+esc(t);phone.appendChild(e);setTimeout(()=>e.remove(),2400)}
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="sheet">${html}<button class="btn sec" onclick="this.closest('.modal').remove()">Chiudi</button></div>`;m.onclick=e=>{if(e.target===m)m.remove()};phone.appendChild(m)}
+function bindLogo(){document.querySelectorAll('.logo-s').forEach(l=>{let t;const st=()=>{t=setTimeout(resetDemo,2000)},en=()=>clearTimeout(t);l.onmousedown=st;l.ontouchstart=st;l.onmouseup=en;l.onmouseleave=en;l.ontouchend=en})}
+function resetDemo(){demoDone=false;nq=[];wipe();S={profiles:[],active:null};ageSel=null;accSub=false;chatLog=[];draft={};munSel=null;prenoSel={};fbSel={};pq='';showSplash();go('eta',null,{reset:true})}
+/* schermata iniziale 4U · FORYOU (all'avvio e quando si azzera la demo) */
+function showSplash(){let sp=document.getElementById('splash');if(sp)sp.remove();sp=document.createElement('div');sp.id='splash';sp.setAttribute('aria-label','4U FORYOU');sp.innerHTML='<div class="lg">4U</div><div class="sub">FORYOU</div>';phone.appendChild(sp);setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),600)},2500)}
+const LOGO='<div class="logo-s" title="Tieni premuto 2 secondi per azzerare la demo" aria-label="4U">4U</div>';
+
+/* ================= NOTIFICHE (colori + icona + etichetta) ================= */
+const NC={rosso:['#B0123B','Promemoria per te','pill'],giallo:['#E0A100','Promemoria famiglia','people'],verde:['#0E6E55','Segui la tua zona','pin'],azzurro:['#1D5FA8','Valuta la prestazione','star']};
+let nq=[],nbusy=false,curScr='';
+/* le notifiche arrivano solo dentro l'app (mai durante registrazione, scelta profilo, umore o chat) */
+const QUIET=['eta','accesso','spidProv','spidLogin','spidOk','account','certs','nome','seleziona','umore','chat'];
+const canNotify=()=>P()&&!QUIET.includes(curScr);
+function notify(col,text,target){nq.push({col,text,target});if(!nbusy)nextN()}
+function nextN(){if(!nq.length){nbusy=false;return}nbusy=true;if(!canNotify()){setTimeout(nextN,1500);return}const n=nq.shift();const el=document.getElementById('notif');const [c,l,i]=NC[n.col];el.style.setProperty('--nc',c);el.style.setProperty('--nt',n.col==='giallo'?'#7A5600':c);
+ el.innerHTML=`<div class="app">4U<i style="${n.col==='giallo'?'color:#1C1426':''}">${ic(i)}</i></div><div class="tx"><div class="hd"><span class="tt">${l}</span><span>adesso</span></div><b>${esc(n.text)}</b></div>`;
+ el.onclick=()=>{el.classList.remove('show');if(n.target&&P())go(n.target)};el.classList.add('show');sysNotify(l,n.text);
+ setTimeout(()=>{el.classList.remove('show');setTimeout(nextN,900)},5000)}
+/* notifica anche del sistema operativo, se l'utente l'ha permessa */
+function sysNotify(t,b){try{if('Notification' in window&&Notification.permission==='granted')new Notification('4U · '+t,{body:b})}catch(e){}}
+window.askSys=()=>{try{Notification.requestPermission().then(r=>{toast(r==='granted'?'Notifiche del dispositivo attivate':'Permesso non concesso dal browser',r==='granted'?'check':'alert');render('promemoria')})}catch(e){toast('Il browser non supporta le notifiche','alert')}};
+/* Il titolare dell'app è il PRIMO profilo inserito: le notifiche rosse sono per lui/lei,
+   le gialle riguardano solo i familiari aggiunti dopo (con il loro nome reale). */
+const OWNER=()=>S.profiles[0];
+function quando(r){const t=ymd(today);return r.data===t?`oggi alle ${r.ora}`:r.data===ymd(addD(1))?`domani alle ${r.ora}`:`il ${fmt(r.data)} alle ${r.ora}`}
+function buildNotifs(){const o=OWNER();if(!o)return[];const fam=S.profiles.slice(1);const out=[];
+ const mine=o.promemoria.filter(r=>r.per==='io');const med=mine.find(r=>r.tipo==='Farmaco')||mine[0];
+ out.push(['rosso',med?`${o.nome}, ricordati: ${med.testo} – ${quando(med)}`:`${o.nome}, hai un promemoria in agenda`,'promemoria']);
+ const famR=o.promemoria.filter(r=>r.per!=='io'&&fam.some(f=>f.nome===r.per));const fr=famR[0];
+ if(fr)out.push(['giallo',`Ricorda a ${fr.per}: ${fr.testo} – ${quando(fr)}`,'promemoria']);
+ else if(fam[0])out.push(['giallo',`Ricorda a ${fam[0].nome} di controllare i suoi promemoria su 4U`,'promemoria']);
+ out.push(['verde',`${o.nome}, nuovo evento nella tua zona: gruppo di cammino a Villa Doria Pamphilj, sabato alle 10:00`,'zona']);
+ const last=o.storico.find(s=>s.fb==null)||o.storico[0];
+ out.push(['azzurro',last?`${o.nome}, com'è andata? ${last.v} – ${last.s}. Lascia una valutazione`:`${o.nome}, valuta la tua ultima visita`,'feedback']);
+ return out}
+function demoNotif(){buildNotifs().forEach(([c,t,g])=>notify(c,t,g))}
+/* sequenza automatica: le notifiche arrivano dopo il primo ingresso in home */
+let demoDone=false;
+function startDemoSeq(){if(demoDone)return;demoDone=true;buildNotifs().forEach(([c,t,g],i)=>setTimeout(()=>notify(c,t,g),(6+i*16)*1000))}
+setInterval(()=>{const now=new Date(),d=ymd(now),h=hm(now);const ck=document.getElementById('clock');if(ck)ck.textContent=`${now.getHours()}:${pad(now.getMinutes())}`;const o=OWNER();if(!o||!P())return;(o.promemoria||[]).forEach(r=>{if(!r.fired&&r.data===d&&r.ora===h){r.fired=1;save();notify(r.per==='io'?'rosso':'giallo',r.per==='io'?`${o.nome}, è il momento: ${r.testo}`:`Ricorda a ${r.per}: ${r.testo}`,'promemoria')}})},10000);
+
+/* ================= DATI REALI (fonti ufficiali) ================= */
+const SRC={lazioScreen:'https://regione.lazio.it/enti/salute/screening-oncologici',recup:'https://regione.lazio.it/cittadini/salute/recup',prenotasmart:'https://prenotasmart.regione.lazio.it/main/home',iss:'https://www.epicentro.iss.it/vaccini/calendario',aifa:'https://www.aifa.gov.it/it/web/guest/vaccini-obbligatori-e-a-offerta-gratuita-e-attiva-legge-119-2017',issAnz:'https://www.epicentro.iss.it/vaccini/anziani',issBimbi:'https://www.epicentro.iss.it/vaccini/bambini',min:'https://www.salute.gov.it',bib:'https://www.bibliotechediroma.it',roma:'https://www.comune.roma.it',csaq:'https://www.ezrome.it/notizie/ultime-notizie/70059-municipio-i-nasce-la-prima-casa-sociale-degli-anziani-e-del-quartiere-di-roma'};
+const PREV=[
+ {d:0,h:'18:00',t:'Screening mammografico gratuito – tumore al seno',l:'Policlinico Umberto I, Viale del Policlinico 155',info:'Programma regionale gratuito per donne 50-74 anni, ogni 2 anni, senza ricetta. Prenotabile anche con Prenota Smart.',src:SRC.lazioScreen,f:['adulto','over']},
+ {d:0,h:'15:30',t:'Campagna vaccinale antinfluenzale 2026/27',l:'Casa della Comunità – ASL Roma 1, Via Luzzatti 8',info:'Vaccino gratuito per over 60, persone fragili, donne in gravidanza e bambini 6 mesi-6 anni.',src:SRC.min,f:['bambino','ragazzo','adulto','over']},
+ {d:1,h:'09:00',t:'Screening della cervice uterina (Pap test / HPV test)',l:'Consultorio familiare ASL Roma 1',info:'Gratuito per donne 25-64 anni nel programma regionale di screening.',src:SRC.lazioScreen,f:['ragazzo','adulto','over']},
+ {d:1,h:'10:00',t:'Screening del colon-retto – ritiro kit sangue occulto',l:'Farmacie aderenti di Roma',info:'Gratuito per donne e uomini 50-74 anni, test ogni 2 anni da fare a casa.',src:SRC.lazioScreen,f:['adulto','over']},
+ {d:2,h:'11:00',t:'Vaccinazione anti-Herpes Zoster e anti-pneumococco',l:'Centro vaccinale ASL Roma 2, Via di Torre Spaccata 157',info:'Offerta gratuita attiva dai 65 anni e per soggetti a rischio (PNPV).',src:SRC.issAnz,f:['over']},
+ {d:3,h:'08:30',t:'Giornata di donazione del sangue',l:'Centro trasfusionale – Policlinico Umberto I',info:'Possono donare le persone in buona salute tra 18 e 65 anni.',src:SRC.min,f:['ragazzo','adulto']},
+ {d:3,h:'16:00',t:'Vaccinazione HPV per adolescenti',l:'Centro vaccinale ASL Roma 1, Piazza Santa Maria della Pietà 5',info:'Gratuita per ragazze e ragazzi dagli 11-12 anni, con recupero fino ai 26 anni.',src:SRC.iss,f:['bambino','ragazzo']},
+ {d:4,h:'10:00',t:'Open day bilanci di salute e vaccinazioni pediatriche',l:'Ospedale Pediatrico Bambino Gesù – Sede di San Paolo',info:'Verifica del calendario vaccinale e delle vaccinazioni obbligatorie (L. 119/2017).',src:SRC.issBimbi,f:['bambino']},
+];
+const MUN=[
+ ['I','Centro Storico',41.8986,12.4768,[['Laboratorio di memoria e convivialità','Casa Sociale degli Anziani e del Quartiere – Municipio I',SRC.csaq,41.8945,12.4930],['Passeggiata culturale per over 60','Villa Celimontana',SRC.roma,41.8835,12.4945]]],
+ ['II','Parioli / Nomentano',41.9227,12.5050,[['Gruppo di cammino ASL','Villa Ada – ingresso Via Salaria',SRC.roma,41.9300,12.4980],['Visita guidata alla Casina delle Civette','Villa Torlonia',SRC.roma,41.9145,12.5115]]],
+ ['III','Montesacro',41.9490,12.5400,[['Ginnastica dolce all\'aperto','Parco delle Valli',SRC.roma,41.9380,12.5300],['Gruppo di lettura','Biblioteca Fabrizio Giovenale',SRC.bib,41.9560,12.5330]]],
+ ['IV','Tiburtino',41.9180,12.5700,[['Corso di smartphone per senior','Biblioteca Aldo Fabrizi – San Basilio',SRC.bib,41.9370,12.5830],['Torneo di burraco','Centro anziani di Pietralata',SRC.roma,41.9230,12.5480]]],
+ ['V','Prenestino / Centocelle',41.8890,12.5550,[['Cineforum del giovedì','Biblioteca Goffredo Mameli – Pigneto',SRC.bib,41.8890,12.5280],['Gruppo di cammino ASL','Parco di Centocelle',SRC.roma,41.8720,12.5600],['Laboratorio di orto urbano','Villa De Sanctis',SRC.roma,41.8790,12.5420]]],
+ ['VI','Torri',41.8700,12.6450,[['Tombolata solidale','Biblioteca Collina della Pace – Borghesiana',SRC.bib,41.8700,12.6600],['Pomeriggio danzante','Centro anziani Torre Angela',SRC.roma,41.8610,12.6350]]],
+ ['VII','Appio / Tuscolano',41.8650,12.5400,[['Camminata tra gli acquedotti','Parco degli Acquedotti',SRC.roma,41.8530,12.5600],['Incontro "Benessere e prevenzione"','Biblioteca Nelson Mandela',SRC.bib,41.8860,12.5150]]],
+ ['VIII','Ostiense / Garbatella',41.8600,12.4880,[['Laboratorio di scrittura','Biblioteca Moby Dick – Garbatella',SRC.bib,41.8610,12.4870],['Yoga all\'aperto','Parco della Caffarella',SRC.roma,41.8620,12.5150]]],
+ ['IX','EUR',41.8250,12.4650,[['Presentazione di un libro','Biblioteca Pier Paolo Pasolini – Spinaceto',SRC.bib,41.7860,12.4500],['Nordic walking','Laghetto dell\'EUR',SRC.roma,41.8330,12.4720]]],
+ ['X','Ostia',41.7350,12.2900,[['Ginnastica al mare','Lungomare di Ostia',SRC.roma,41.7290,12.2780],['Corso di informatica base','Biblioteca Elsa Morante – Ostia',SRC.bib,41.7350,12.2880]]],
+ ['XI','Arvalia / Portuense',41.8500,12.4300,[['Conversazione in inglese','Biblioteca Guglielmo Marconi',SRC.bib,41.8580,12.4640],['Festa di quartiere','Centro anziani Corviale',SRC.roma,41.8530,12.4130]]],
+ ['XII','Monteverde',41.8830,12.4450,[['Gruppo di cammino ASL','Villa Doria Pamphilj',SRC.roma,41.8870,12.4500],['Laboratorio di maglia','Biblioteca Colli Portuensi',SRC.bib,41.8650,12.4400]]],
+ ['XIII','Aurelio',41.9000,12.4150,[['Passeggiata nel verde','Villa Carpegna',SRC.roma,41.9000,12.4300],['Carte e conversazione','Centro anziani Aurelio',SRC.roma,41.8990,12.4400]]],
+ ['XIV','Monte Mario / Primavalle',41.9350,12.4200,[['Escursione guidata','Pineta Sacchetti',SRC.roma,41.9100,12.4300],['Laboratorio di teatro','Biblioteca Franco Basaglia – Primavalle',SRC.bib,41.9270,12.4180]]],
+ ['XV','Cassia / Flaminia',41.9800,12.4300,[['Visita al Parco di Veio','Parco Regionale di Veio',SRC.roma,42.0200,12.3970],['Gruppo di lettura','Biblioteca Galline Bianche',SRC.bib,41.9900,12.4150]]],
+];
+const VAX={
+ bambino:{obb:[['Esavalente','Difterite, tetano, pertosse, poliomielite, epatite B, Haemophilus influenzae b – 3, 5 e 11 mesi'],['MPRV','Morbillo, parotite, rosolia, varicella – 13-15 mesi e richiamo a 6 anni'],['Richiamo dTpa-IPV','A 6 anni']],
+  prev:[['Pneumococco','3, 5 e 11 mesi'],['Meningococco B','Dal 2° mese di vita'],['Meningococco ACWY','13-15 mesi e richiamo in adolescenza'],['Rotavirus','Dalla 6ª settimana di vita'],['Anticorpo monoclonale anti-RSV','Neonati nella prima stagione'],['Antinfluenzale','Raccomandata da 6 mesi a 6 anni'],['HPV','Dagli 11-12 anni']]},
+ ragazzo:{obb:[['Richiamo dTpa-IPV','Difterite, tetano, pertosse, polio – 12-18 anni (obbligo fino a 16 anni, L. 119/2017)'],['Recupero MPRV','Per chi non ha completato le 2 dosi']],
+  prev:[['HPV','Gratuito per ragazze e ragazzi, recupero fino a 26 anni'],['Meningococco ACWY','Richiamo in adolescenza'],['Meningococco B','Recupero in adolescenza'],['Antinfluenzale','Per persone a rischio'],['Richiamo dT','Ogni 10 anni']]},
+ adulto:{obb:[['Nessun obbligo di legge','Per gli adulti non ci sono vaccinazioni obbligatorie (la L. 119/2017 riguarda 0-16 anni). Sono previste solo per alcune professioni.']],
+  prev:[['Richiamo difterite-tetano-pertosse','Ogni 10 anni'],['dTpa in gravidanza','A ogni gravidanza, 27-36 settimane'],['Antinfluenzale','Raccomandata per persone a rischio e in gravidanza'],['HPV','Fino a 26 anni e per donne trattate per lesioni HPV'],['Morbillo-rosolia','Per chi non è immune']]},
+ over:{obb:[['Nessun obbligo di legge','Per gli over 60 non ci sono vaccinazioni obbligatorie, ma quelle raccomandate sono gratuite.']],
+  prev:[['Antinfluenzale','Gratuita ogni anno dai 60 anni (ottobre-dicembre)'],['Pneumococco','Gratuito dai 65 anni'],['Herpes Zoster','Gratuito dai 65 anni e per persone a rischio'],['Virus respiratorio sinciziale (RSV)','Raccomandato per gli over 75 e over 60 fragili'],['Richiamo COVID-19','Secondo le indicazioni stagionali del Ministero'],['Richiamo dTpa','Ogni 10 anni']]}
+};
+const VISITE=['Agopuntura','Analisi del sangue (emocromo)','Analisi delle urine','Audiometria','Colonscopia','Consulto psicologico','Densitometria ossea (MOC)','Ecocardiogramma','Ecocolordoppler arti inferiori','Ecocolordoppler tronchi sovraortici','Ecografia addome completo','Ecografia mammaria','Ecografia ostetrica','Ecografia tiroidea','Elettrocardiogramma (ECG)','Elettroencefalogramma (EEG)','Elettromiografia','Esofagogastroduodenoscopia','Fisioterapia','Gastroscopia','Holter cardiaco 24h','Holter pressorio','Logopedia','Mammografia','Pap test / HPV test','Polisonnografia','Prima visita allergologica','Prima visita cardiologica','Prima visita chirurgica','Prima visita dermatologica','Prima visita diabetologica','Prima visita endocrinologica','Prima visita fisiatrica','Prima visita gastroenterologica','Prima visita geriatrica','Prima visita ginecologica','Prima visita nefrologica','Prima visita neurologica','Prima visita oculistica','Prima visita oncologica','Prima visita ortopedica','Prima visita otorinolaringoiatrica','Prima visita pediatrica','Prima visita pneumologica','Prima visita psichiatrica','Prima visita reumatologica','Prima visita urologica','Prova da sforzo','Radiografia del torace','Risonanza magnetica cerebrale','Risonanza magnetica ginocchio','Risonanza magnetica colonna','Spirometria','TAC addome','TAC torace','Test allergologici cutanei (prick test)','Visita di controllo cardiologica','Visita di controllo dermatologica','Visita neuropsichiatrica infantile','Visita odontoiatrica','Visita senologica'];
+const STR=[['Policlinico Umberto I','Viale del Policlinico 155'],['Policlinico A. Gemelli','Largo Agostino Gemelli 8'],['Policlinico Tor Vergata','Viale Oxford 81'],['Ospedale San Giovanni Addolorata','Via dell\'Amba Aradam 9'],['Ospedale Sandro Pertini','Via dei Monti Tiburtini 385'],['Ospedale Sant\'Andrea','Via di Grottarossa 1035'],['Ospedale San Camillo-Forlanini','Circonvallazione Gianicolense 87'],['Ospedale San Filippo Neri','Via Giovanni Martinotti 20'],['Ospedale Santo Spirito in Sassia','Lungotevere in Sassia 1'],['Ospedale Fatebenefratelli – Isola Tiberina','Piazza Fatebenefratelli 2'],['Ospedale Oftalmico di Roma','Piazzale degli Eroi 11'],['IFO – Istituto Regina Elena','Via Elio Chianesi 53'],['Ospedale Pediatrico Bambino Gesù','Piazza di Sant\'Onofrio 4']];
+const STRUTT=STR.map(s=>s[0]);
+function struttPer(v){const lo=v.toLowerCase();let h=0;for(const c of v)h=(h*31+c.charCodeAt(0))%997;
+ const base=[0,1,2,3,4,5,6,7,8,9].sort((a,b)=>((a*7+h)%11)-((b*7+h)%11)).slice(0,4);
+ if(lo.includes('oculist'))base.unshift(10);if(lo.includes('oncolog')||lo.includes('senolog')||lo.includes('mammograf'))base.unshift(11);if(lo.includes('pediatr')||lo.includes('infantile'))base.unshift(12);if(!base.includes(0))base.unshift(0);
+ return [...new Set(base)].slice(0,5).map(i=>STR[i])}
+const MEDICO={nome:'Dott. Marco Bianchi',mail:'marco.bianchi@medicobase-demo.it',studio:'Via Nomentana 120, Roma',orari:'Lun-Ven 9:00-12:30 · Mar e Gio 16:00-18:30'};
+
+/* ================= DATI DEMO ================= */
+function seed(nome,fascia,metodo,email,certs){
+ const id='p'+Date.now()+Math.floor(Math.random()*1000);
+ const base={adulto:[['Visita dermatologica – controllo nei','Ospedale San Giovanni Addolorata',-21,1],['Analisi del sangue – emocromo e tiroide','Policlinico Umberto I',-48,0],['Visita ginecologica','Consultorio ASL Roma 1',-95,0],['Visita medica generale','Studio '+MEDICO.nome,-130,0]],
+  bambino:[['Visita pediatrica – bilancio di salute','Pediatra di libera scelta',-30,1],['Vaccinazione MPRV (2ª dose)','Centro vaccinale ASL Roma 1',-120,0]],
+  ragazzo:[['Certificato sportivo non agonistico','Studio '+MEDICO.nome,-25,1],['Visita oculistica','Ospedale Sant\'Andrea',-160,0]],
+  over:[['Visita cardiologica con ECG','Policlinico Umberto I',-14,1],['Vaccino antinfluenzale 2025/26','Casa della Comunità ASL Roma 1',-370,0],['Densitometria ossea','Ospedale Sandro Pertini',-200,0]]}[fascia];
+ return {id,nome,fascia,metodo,email:email||'',certs:certs||defCerts(fascia),
+  storico:base.map(([v,s,d,f])=>({v,s,d:ymd(addD(d)),fb:f?4:null})),
+  promemoria:[],fb:[],msgs:[{me:0,t:'Buongiorno, ho visto gli esami del sangue: tutto nella norma. Ci vediamo al prossimo controllo.',d:ymd(addD(-45))}]}
+}
+function defCerts(f){return ({adulto:[['Referto esami ematochimici','Policlinico Umberto I',-48],['Certificato vaccinale','Fascicolo Sanitario Elettronico',-300],['Referto visita dermatologica','Ospedale San Giovanni Addolorata',-21]],bambino:[['Certificato vaccinale pediatrico','Fascicolo Sanitario Elettronico',-120],['Bilancio di salute 6 anni','Pediatra di libera scelta',-30]],ragazzo:[['Certificato sportivo non agonistico','Studio '+MEDICO.nome,-25]],over:[['Referto ECG','Policlinico Umberto I',-14],['Certificato vaccinale','Fascicolo Sanitario Elettronico',-370],['Piano terapeutico','Policlinico Umberto I',-60]]}[f]).map(([n,o,d])=>({n,o,d:ymd(addD(d)),demo:1}))}
+function addDemoReminders(p,fam){
+ const r=(testo,tipo,d,ora,per)=>p.promemoria.push({testo,tipo,data:ymd(addD(d)),ora,per});
+ if(p.fascia==='bambino'){r('Vitamina D – 4 gocce','Farmaco',0,'08:00','io');r('Visita pediatrica di controllo','Visita',8,'16:30','io')}
+ else if(p.fascia==='over'){r('Cardioaspirina 100 mg','Farmaco',0,'13:00','io');r('Vaccino antinfluenzale','Visita',1,'10:00','io');r('Visita cardiologica di controllo','Visita',10,'09:00','io')}
+ else{r('Eutirox 50 mcg – a digiuno','Farmaco',0,'07:30','io');r('Vitamina D – 10 gocce','Farmaco',0,'13:00','io');r('Visita oculistica – Ospedale Sant\'Andrea','Visita',3,'09:30','io');r('Ritiro referto ecografia','Visita',6,'12:00','io')}
+ famReminders(p,fam)}
+function famReminders(p,fam){const r=(testo,tipo,d,ora,per)=>p.promemoria.push({testo,tipo,data:ymd(addD(d)),ora,per});
+ const over=fam.find(x=>x.fascia==='over'),kid=fam.find(x=>x.fascia==='bambino'),ad=fam.find(x=>x.fascia==='adulto');
+ if(over){r('Cardioaspirina 100 mg','Farmaco',0,'20:00',over.nome);r('Vaccino antinfluenzale','Visita',1,'10:00',over.nome)}
+ if(kid)r('Visita pediatrica di controllo','Visita',8,'16:30',kid.nome);
+ if(ad)r('Visita dermatologica','Visita',12,'11:00',ad.nome);
+ const rag=fam.find(x=>x.fascia==='ragazzo');if(rag)r('Rinnovo certificato sportivo','Visita',5,'15:00',rag.nome);
+}
+function loadDemoFamily(){
+ const s=seed('Silvia','adulto','spid'),m=seed('Marco','adulto','account','marco.rossi@email.it'),g=seed('Giulia','bambino','spid'),a=seed('Anna','over','spid');s.sesso='F';m.sesso='M';g.sesso='F';a.sesso='F';
+ S={profiles:[s,m,g,a],active:null};addDemoReminders(s,[m,g,a]);addDemoReminders(m,[]);addDemoReminders(g,[]);addDemoReminders(a,[]);demoDone=false;s.fb.push({i:'Visita dermatologica – Ospedale San Giovanni Addolorata',v:4});save();go('seleziona',null,{reset:true});toast('Famiglia demo caricata')}
+
+/* ================= SCHERMATE ================= */
+const SCR={},AFTER={};
+let ageSel=null,accSub=false,spidProv=null,prenoSel={},fbSel={},calM=today.getMonth(),calY=today.getFullYear(),calSel=ymd(today),remPer='io',remTipo='Farmaco',remTxt='',munSel=null,chatLog=[];
+Object.assign(window,{go,back,render,toast,modal,demoNotif,loadDemoFamily});
+
+SCR.eta=()=>`${bar('Benvenuto in 4U',{back:S.profiles.length>0||stack.length>1,right:LOGO})}<div class="body"><p class="eyebrow">seleziona la tua età</p><p class="title">Chi utilizzerà 4U?</p><div class="grid2" role="radiogroup">${Object.entries(FASCE).map(([k,[a,b]])=>`<button class="sq ${ageSel===k?'sel':''}" role="radio" aria-checked="${ageSel===k}" onclick="ageSel='${k}';render('eta')"><span class="chk">${ic('check')}</span><b>${a}</b><span>${b}</span></button>`).join('')}</div><button class="btn" ${ageSel?'':'disabled'} onclick="draft={fascia:ageSel,certs:[]};accSub=false;go('accesso')">Continua ${ic('chevr')}</button>${S.profiles.length?'':`<button class="btn link" onclick="loadDemoFamily()">${ic('sparkle')} Carica la famiglia demo</button>`}</div>`;
+
+const consentBox=()=>`<div class="consent ${accSub?'on':''}"><p>Vuoi permettere l'accesso ai tuoi dati sensibili e al tuo FSE?</p><button class="btn ${accSub?'':'sec'}" aria-pressed="${accSub}" onclick="accSub=!accSub;render(stack[stack.length-1].name)">${accSub?ic('check')+'Accetto':'Accetta'}</button></div>`;
+SCR.accesso=()=>`${bar('Accedi')}<div class="body"><p class="title">Come vuoi accedere?</p>
+<button class="btn spid" onclick="go('spidProv')">${ic('user')} Entra con SPID</button>${consentBox()}
+<div class="divider">oppure</div><button class="btn sec" onclick="go('account')">Crea account</button>
+<p class="note">${ic('info')} I tuoi dati sanitari restano sotto il tuo controllo.</p></div>`;
+SCR.spidProv=()=>`${bar('Entra con SPID')}<div class="body"><p class="title">Scegli il tuo gestore</p>${['Poste ID','Aruba ID','InfoCert ID','Sielte ID','Namirial ID','TIM ID'].map(p=>`<button class="prov" onclick="spidProv='${p}';go('spidLogin')"><i>ID</i>${p}<span style="margin-left:auto;color:var(--mut)">${ic('chevr')}</span></button>`).join('')}</div>`;
+SCR.spidLogin=()=>`${bar(spidProv)}<div class="body"><p class="title">Accedi con ${spidProv}</p><label class="lb" for="su">Nome utente</label><input class="in" id="su" placeholder="Nome utente o email" autocomplete="off"><label class="lb" for="sp">Password</label><input class="in" id="sp" type="password" placeholder="Password">${consentBox()}<button class="btn spid" onclick="if(!accSub){toast('Accetta l\\'accesso al tuo FSE per continuare','alert');return}draft.metodo='spid';go('spidOk')">Entra</button></div>`;
+SCR.spidOk=()=>`${bar('SPID')}<div class="body"><div class="ok"><div class="okic">${ic('check')}</div><p class="title">Identità verificata</p><p class="muted">Abbiamo importato questi documenti dal tuo Fascicolo Sanitario Elettronico</p></div>${defCerts(draft.fascia).map(fileRow).join('')}<button class="btn" onclick="draft.certs=defCerts(draft.fascia);go('nome')">Continua</button></div>`;
+SCR.account=()=>`${bar('Crea account')}<div class="body"><p class="title">Crea il tuo account</p><label class="lb" for="em">Inserisci email</label><input class="in" id="em" type="email" placeholder="nome@email.it" autocomplete="email"><label class="lb" for="pw">Nuova password</label><input class="in" id="pw" type="password" placeholder="Almeno 8 caratteri" autocomplete="new-password"><label class="lb" for="pw2">Conferma password</label><input class="in" id="pw2" type="password" placeholder="Ripeti la password" autocomplete="new-password"><p id="perr" class="muted" style="color:var(--r);font-weight:700;margin-top:8px;display:none"></p><button class="btn" onclick="accSubmit()">Invia</button></div>`;
+window.accSubmit=()=>{const e=document.getElementById('em').value.trim(),p=document.getElementById('pw').value,p2=document.getElementById('pw2').value,er=document.getElementById('perr');const bad=m=>{er.innerHTML=ic('alert')+' '+m;er.style.display='flex';er.style.gap='6px';er.style.alignItems='center'};
+ if(!/^\S+@\S+\.\S+$/.test(e))return bad('Inserisci un indirizzo email valido');if(p.length<8)return bad('La password deve avere almeno 8 caratteri');if(p!==p2)return bad('Le due password non coincidono');draft.metodo='account';draft.email=e;go('certs')};
+SCR.certs=()=>`${bar('Certificati')}<div class="body"><p class="h2" style="margin-top:0;font-size:20px">Inserisci i tuoi certificati:</p><label class="drop">${ic('upload')}Carica un PDF<small>certificati, referti, documenti medici</small><input type="file" accept="application/pdf" multiple hidden onchange="addFiles(this.files,draft.certs,'certs')"></label><div>${draft.certs.map(fileRow).join('')}</div><button class="btn" onclick="go('nome')">${draft.certs.length?'Continua':'Salta per ora'}</button></div>`;
+function fileRow(c,i){return `<div class="file"><div class="fi">${ic('file')}</div><div><b>${esc(c.n)}</b><small>${c.o?esc(c.o)+' · ':''}${c.d?fmt(c.d):'PDF caricato'}</small></div><button onclick="openDoc(${JSON.stringify(c.k||'').replace(/"/g,'&quot;')},${JSON.stringify(c.n).replace(/"/g,'&quot;')})">Apri</button></div>`}
+window.addFiles=(fl,arr,scr)=>{[...fl].forEach(f=>{const k='f'+Date.now()+Math.random();blobs[k]=URL.createObjectURL(f);arr.push({n:f.name,k,d:ymd(today),o:'Caricato da te'})});save();render(scr)};
+window.openDoc=(k,n)=>{if(k&&blobs[k]){const a=document.createElement('a');a.href=blobs[k];a.target='_blank';a.click();return}const p=P();const c=[...(draft.certs||[]),...(p?p.certs:[])].find(x=>x.n===n)||{};modal(`<span class="badge">${ic('file')} Documento</span><p class="title" style="text-align:left;margin:10px 0 4px;font-size:20px">${esc(n)}</p><p class="muted">${esc(c.o||'')} ${c.d?'· '+fmt(c.d):''}</p><div class="paper"><b>${esc(n)}</b><br>Paziente: ${esc(p?p.nome:'—')}<br>Emesso da: ${esc(c.o||'—')}<br>Data: ${c.d?fmt(c.d):'—'}<br><br>Esito: nella norma. Documento firmato digitalmente e disponibile nel Fascicolo Sanitario Elettronico.</div><p class="note">Documento dimostrativo</p>`)};
+
+let nmTmp='';
+SCR.nome=()=>`${bar('Il tuo profilo')}<div class="body"><p class="title">Come ti chiami?</p><div class="prof" style="cursor:default"><div class="box" style="width:140px;border-radius:50%;overflow:hidden;padding:0">${AVATAR(draft.sesso,136)}</div></div><label class="lb" for="nm">Il tuo nome</label><input class="in" id="nm" placeholder="Inserisci il tuo nome" autocomplete="given-name" style="font-size:18px" oninput="nmTmp=this.value"><label class="lb">Sesso</label><div class="seg"><button class="${draft.sesso==='F'?'on':''}" aria-pressed="${draft.sesso==='F'}" onclick="draft.sesso='F';render('nome')">Donna</button><button class="${draft.sesso==='M'?'on':''}" aria-pressed="${draft.sesso==='M'}" onclick="draft.sesso='M';render('nome')">Uomo</button></div><button class="btn" id="nmok" onclick="const n=document.getElementById('nm').value.trim();if(!n){toast('Inserisci il tuo nome','alert');return}if(!draft.sesso){toast('Seleziona il sesso','alert');return}createProfile(n)">Conferma</button></div>`;
+AFTER.nome=()=>{const e=document.getElementById('nm');e.value=nmTmp;e.focus()};
+window.createProfile=n=>{nmTmp='';const p=seed(n,draft.fascia,draft.metodo,draft.email,draft.certs&&draft.certs.length?draft.certs:defCerts(draft.fascia));p.sesso=draft.sesso;const own=OWNER();S.profiles.push(p);addDemoReminders(p,[]);if(own)famReminders(own,[p]);ageSel=null;accSub=false;save();go('seleziona',null,{reset:true})};
+
+SCR.seleziona=()=>`${bar('4U',{back:false,right:LOGO})}<div class="body"><p class="title">Chi vuoi selezionare?</p><div class="grid2">${S.profiles.map(p=>`<button class="prof" onclick="S_sel('${p.id}')"><div class="box">${AVATAR(p.sesso,96)}</div><b>${esc(p.nome)}</b><span>${FASCE[p.fascia][0]} · ${FASCE[p.fascia][1]}</span></button>`).join('')}</div><button class="plus" onclick="ageSel=null;go('eta')" aria-label="Aggiungi un profilo">${ic('plus')}</button><p class="note" style="margin-top:4px">Aggiungi un familiare</p></div>`;
+window.S_sel=id=>{S.active=id;save();stack=[{name:'seleziona'}];go('umore')};
+
+SCR.umore=()=>`${bar('Ciao '+esc(P().nome),{back:true,right:`<button class="ib" onclick="go('home',null,{reset:true})" aria-label="Chiudi">${ic('x')}</button>`})}<div class="body"><p class="eyebrow" style="margin-top:14px">${cap(GG[today.getDay()])} ${today.getDate()} ${MM[today.getMonth()]}</p><p class="title">Come ti senti oggi?</p><div class="emo">
+<button aria-label="Molto felice" onclick="go('home',null,{reset:true});toast('Che bello, buona giornata!','heart')">${FACE(4)}</button>
+<button aria-label="Indifferente" onclick="go('home',null,{reset:true});toast('Siamo qui se hai bisogno','heart')">${FACE(2)}</button>
+<button aria-label="Un po' triste" onclick="chatLog=[];go('chat')">${FACE(1)}</button>
+<button aria-label="Distrutto dalla vita" onclick="chatLog=[];go('chat')">${FACE(0)}</button></div><p class="note">Puoi saltare questa domanda con la X in alto a destra.</p></div>`;
+
+/* ===== CHAT PILOTATA ===== */
+const CLS=[
+ {k:['solo','sola','solitudine','nessuno','isolat','abbandon'],r:'Mi dispiace molto che tu ti senta così da tanto tempo. Sentirsi soli è più comune di quanto pensi e parlarne è già un primo passo importante.',c:'Solitudine prolungata'},
+ {k:['ansia','ansios','panico','agitat','paura','preoccup'],r:'Capisco, l\'ansia può essere davvero pesante da gestire da soli.',c:'Ansia'},
+ {k:['stress','lavoro','stanc','esaust','burnout'],r:'Sembra un periodo molto faticoso, è normale sentirsi sopraffatti.',c:'Stress e affaticamento'},
+ {k:['dolore','male','malat','febbre','sintom'],r:'Mi dispiace che tu non stia bene fisicamente.',c:'Malessere fisico'},
+ {k:['triste','piango','depress','vuoto','giù','giu'],r:'Grazie per avermelo detto, non è facile.',c:'Tristezza'},
+];
+const AI='<div class="who"><i>4U</i>Assistente 4U</div>';
+SCR.chat=()=>{if(!chatLog.length)chatLog=[{h:AI},{a:1,t:`Ciao ${esc(P().nome)}, sono l'assistente di 4U. Vedo che oggi non stai molto bene. Vuoi raccontarmi cosa succede?`}];return `${bar('Assistente 4U',{back:true,right:`<button class="ib" onclick="chatLog=[];go('home',null,{reset:true})" aria-label="Chiudi">${ic('x')}</button>`})}<div class="chat" id="cl">${chatLog.map(x=>x.h?x.h:`<div class="msg ${x.a?'ai':'me'}">${x.t}</div>`).join('')}</div><div class="chatin"><input id="ci" placeholder="Scrivi o parla…" aria-label="Messaggio" onkeydown="if(event.key==='Enter')send()"><button class="micb" id="micb" onclick="mic()" aria-label="Parla con il microfono">${ic('mic')}</button><button onclick="send()" aria-label="Invia">${ic('send')}</button></div>`};
+/* microfono: riconoscimento vocale del browser (italiano); se non disponibile,
+   modalità demo che trascrive una frase di esempio */
+let rec=null,listening=false;
+window.mic=()=>{const b=document.getElementById('micb'),i=document.getElementById('ci');if(listening){rec&&rec.stop();return}
+ const done=()=>{listening=false;b&&b.classList.remove('on');i&&(i.placeholder='Scrivi o parla…')};
+ const demo=()=>{listening=true;b.classList.add('on');i.value='';i.placeholder='Sto ascoltando…';const f='Mi sento molto solo da tanti anni e non ne parlo con nessuno';let k=0;setTimeout(()=>{const t=setInterval(()=>{const e=document.getElementById('ci');if(!e){clearInterval(t);done();return}e.value=f.slice(0,k+=3);if(k>=f.length){clearInterval(t);done();setTimeout(()=>window.send(),600)}},60)},900)};
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){demo();return}
+ try{rec=new SR();rec.lang='it-IT';rec.interimResults=true;rec.continuous=false;let got=false,final='';
+  rec.onstart=()=>{listening=true;b.classList.add('on');i.value='';i.placeholder='Sto ascoltando…'};
+  rec.onresult=e=>{got=true;let t='';for(const r of e.results)t+=r[0].transcript;i.value=t;if(e.results[e.results.length-1].isFinal)final=t};
+  rec.onerror=ev=>{done();if(!got&&ev.error!=='aborted')demo()};
+  rec.onend=()=>{done();if(final)setTimeout(()=>window.send(),400)};
+  rec.start()}catch(e){demo()}};
+AFTER.chat=()=>{const c=document.getElementById('cl');c.scrollTop=c.scrollHeight};
+const OPTS=`<button class="opt" onclick="optPsi()"><span class="oi">${ic('heart')}</span>Vuoi prenotare un consulto psicologico con un professionista?</button><button class="opt" onclick="optFam()"><span class="oi">${ic('people')}</span>Vuoi parlare con un tuo familiare?</button><button class="opt" onclick="optMed()"><span class="oi">${ic('steth')}</span>Vuoi consultare il tuo medico di base?</button>`;
+const CONT=`<button class="btn lt" onclick="chatLog=[];go('home',null,{reset:true})">Continua alla home ${ic('chevr')}</button>`;
+window.send=()=>{const i=document.getElementById('ci'),t=i.value.trim();if(!t)return;chatLog.push({a:0,t:esc(t)});const lo=t.toLowerCase();const c=CLS.find(c=>c.k.some(k=>lo.includes(k)))||{r:'Grazie per esserti aperto con me. Quello che provi è importante.',c:'Disagio emotivo'};chatLog.push({h:AI});chatLog.push({a:1,t:'<span class="typing"><span></span><span></span><span></span></span>'});render('chat');setTimeout(()=>{chatLog.pop();chatLog.push({a:1,t:`${c.r}<br><br><span class="badge red">${ic('info')} Classificazione: ${c.c}</span><br><br>Ecco cosa posso fare per te:`});chatLog.push({h:OPTS});render('chat')},1100)};
+window.optPsi=()=>{chatLog.push({a:0,t:'Vorrei prenotare un consulto psicologico'});chatLog.push({h:AI});chatLog.push({a:1,t:'La prima visita disponibile è al <b>Policlinico Umberto I alle ore 18</b>. Vuoi prenotare?'});chatLog.push({h:`<div class="row"><button class="btn" style="margin:0" onclick="bookPsi()">Sì, prenota</button><button class="btn sec" style="margin:0" onclick="noPsi()">No, grazie</button></div>`});render('chat')};
+window.noPsi=()=>{chatLog.push({a:0,t:'No, grazie'});chatLog.push({h:AI});chatLog.push({a:1,t:'Va bene. Puoi tornare da me quando vuoi.'});chatLog.push({h:CONT});render('chat')};
+window.bookPsi=()=>{const p=P();const d=ymd(today);p.storico.unshift({v:'Consulto psicologico',s:'Policlinico Umberto I',d,fb:null,new:1});p.promemoria.push({testo:'Consulto psicologico – Policlinico Umberto I',tipo:'Visita',data:d,ora:'18:00',per:'io'});save();chatLog.push({a:0,t:'Sì, prenota'});chatLog.push({h:AI});chatLog.push({a:1,t:`<b>Prenotazione confermata</b><br>Consulto psicologico oggi alle 18:00 al Policlinico Umberto I. L'ho aggiunto ai tuoi promemoria e allo storico visite.`});chatLog.push({h:CONT});render('chat');setTimeout(()=>notify('rosso','Consulto psicologico oggi alle 18:00 – Policlinico Umberto I','promemoria'),1200)};
+window.optFam=()=>{const f=S.profiles.filter(x=>x.id!==S.active&&x.fascia!=='bambino');chatLog.push({a:0,t:'Vorrei parlare con un familiare'});chatLog.push({h:AI});chatLog.push({a:1,t:f.length?'Ecco i familiari che puoi contattare:':'Nel tuo nucleo non ci sono ancora familiari ragazzi, adulti o over da contattare. Puoi aggiungerli da “Chi vuoi selezionare?” con il tasto +.'});if(f.length)chatLog.push({h:f.map(x=>`<div class="file"><div class="fi" style="overflow:hidden;padding:0;border-radius:50%">${AVATAR(x.sesso,40)}</div><div><b>${esc(x.nome)}</b><small>${FASCE[x.fascia][0]}</small></div><button onclick="toast('Chiamata a ${esc(x.nome)} in corso…','phone')">Chiama</button></div>`).join('')});chatLog.push({h:CONT});render('chat')};
+window.optMed=()=>{chatLog=[];stack=[{name:'home'}];go('medico')};
+
+/* ===== HOME ===== */
+const TILES=[['profilo','user','PROFILO'],['cup','hospital','CUP'],['prenotazione','cal','PRENOTAZIONE'],['prevenzione','shield','PREVENZIONE E PROFILASSI'],['medico','steth','MEDICO DI BASE'],['vaccini','syringe','VACCINAZIONI'],['zona','pin','SEGUI LA TUA ZONA'],['feedback','star','FEEDBACK']];
+SCR.home=()=>{const p=P();const nx=p.promemoria.filter(r=>r.per==='io'&&(r.data+r.ora)>=(ymd(new Date())+hm(new Date()))).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora))[0];
+ return `${bar('4U',{back:false,right:LOGO}).replace('<div class="sp"></div>',`<button class="ib" onclick="S.active=null;save();go('seleziona',null,{reset:true})" aria-label="Cambia profilo">${ic('swap')}</button>`)}<div class="body">
+ <div class="hello"><div class="av" style="overflow:hidden">${AVATAR(p.sesso,56)}</div><div><b>Ciao ${esc(p.nome)}</b><span>${FASCE[p.fascia][0]} · ${p.metodo==='spid'?'SPID e FSE collegati':'Account 4U'}</span></div></div>
+ ${nx?`<div class="next" onclick="go('promemoria')"><div class="meta" style="color:var(--r)">${ic('bell')} Prossimo promemoria · ${nx.data===ymd(today)?'oggi':fmt(nx.data)} alle ${nx.ora}</div><b>${esc(nx.testo)}</b></div>`:''}
+ <div class="grid2">${TILES.map(([k,i,t],n)=>`<button class="tile" onclick="go('${k}')"><span class="ic">${ic(i)}</span>${t}</button>`).join('')}</div><p class="note">Tieni premuto il logo 4U per azzerare la demo</p></div>`};
+
+SCR.profilo=()=>{const p=P();return `${bar('Profilo')}<div class="body"><div class="doc" style="margin-bottom:16px"><div class="av" style="overflow:hidden">${AVATAR(p.sesso,56)}</div><div><h3 style="font-size:18px">${esc(p.nome)}</h3><p class="muted">${FASCE[p.fascia].join(' · ')}</p><p class="muted">${p.metodo==='spid'?'Accesso con SPID · FSE collegato':esc(p.email)}</p></div></div><div class="grid2"><button class="tile hl" onclick="go('promemoria')"><span class="ic">${ic('clock')}</span>PROMEMORIA<small style="font-weight:400;opacity:.9">${p.promemoria.length} attivi</small></button><button class="tile" onclick="go('storico')"><span class="ic">${ic('list')}</span>STORICO VISITE<small style="font-weight:400;color:var(--mut)">${p.storico.length} visite</small></button><button class="tile" onclick="go('certificati')"><span class="ic">${ic('file')}</span>CERTIFICATI<small style="font-weight:400;color:var(--mut)">${p.certs.length} documenti</small></button></div></div>`};
+
+SCR.promemoria=()=>{const p=P();const first=new Date(calY,calM,1),off=(first.getDay()+6)%7,nd=new Date(calY,calM+1,0).getDate();let cells='';for(let i=0;i<off;i++)cells+='<div></div>';
+ for(let d=1;d<=nd;d++){const s=`${calY}-${pad(calM+1)}-${pad(d)}`;const rs=p.promemoria.filter(r=>r.data===s);const dots=[...new Set(rs.map(r=>r.per==='io'?'#B0123B':'#E0A100'))].map(c=>`<i style="background:${c}"></i>`).join('');cells+=`<div class="d ${s===ymd(today)?'t':''} ${s===calSel?'s':''}" onclick="calSel='${s}';keepRem();render('promemoria')" aria-label="${d} ${MM[calM]}${rs.length?', '+rs.length+' promemoria':''}">${d}<span class="dots">${dots}</span></div>`}
+ const fam=S.profiles.filter(x=>x.id!==S.active);const day=p.promemoria.filter(r=>r.data===calSel).sort((a,b)=>a.ora.localeCompare(b.ora));
+ return `${bar('Promemoria')}<div class="body"><div class="cal"><div class="hd"><button class="ib" onclick="calM--;if(calM<0){calM=11;calY--}keepRem();render('promemoria')" aria-label="Mese precedente">${ic('back')}</button>${cap(MM[calM])} ${calY}<button class="ib" onclick="calM++;if(calM>11){calM=0;calY++}keepRem();render('promemoria')" aria-label="Mese successivo">${ic('chevr')}</button></div><div class="g">${['L','M','M','G','V','S','D'].map(w=>`<div class="w">${w}</div>`).join('')}${cells}</div></div>
+ <p class="h2">${calSel===ymd(today)?'Oggi':fmt(calSel)}</p>${day.map(remCard).join('')||'<p class="muted">Nessun promemoria per questo giorno</p>'}
+ <p class="h2" style="font-size:18px">Inserisci cosa vuoi ricordare:</p>
+ <div class="seg">${['Farmaco','Visita'].map(t=>`<button class="${remTipo===t?'on':''}" aria-pressed="${remTipo===t}" onclick="remTipo='${t}';keepRem();render('promemoria')">${ic(t==='Farmaco'?'pill':'steth')} ${t}</button>`).join('')}</div>
+ <input class="in" id="rt" aria-label="Cosa vuoi ricordare" placeholder="${remTipo==='Farmaco'?'es. Cardioaspirina 100 mg':'es. Visita cardiologica'}">
+ <div class="row"><input class="in" id="rd" type="date" value="${calSel}" aria-label="Data"><input class="in" id="ro" type="time" value="${inMin(2)}" aria-label="Ora"></div>
+ <label class="lb">Per chi?</label><div class="seg"><button class="${remPer==='io'?'on':''}" onclick="remPer='io';keepRem();render('promemoria')"><i style="width:10px;height:10px;border-radius:50%;background:#B0123B"></i>Per me</button>${fam.map(f=>`<button class="${remPer===f.nome?'on':''}" onclick="remPer='${esc(f.nome)}';keepRem();render('promemoria')"><i style="width:10px;height:10px;border-radius:2px;background:#E0A100"></i>${esc(f.nome)}</button>`).join('')}</div>
+ <button class="btn" onclick="addRem()">Salva promemoria</button>
+ <p class="h2">Notifiche push</p><div class="legend">${Object.values(NC).map(([c,l,i],n)=>`<div><i style="background:${c};${n===1?'color:#1C1426':''}">${ic(i)}</i>${l}</div>`).join('')}</div>
+ <button class="btn lt" onclick="demoNotif()">${ic('bell')} Mostra le notifiche (demo)</button>${('Notification' in window&&Notification.permission!=='granted')?`<button class="btn link" onclick="askSys()">Attiva le notifiche anche sul dispositivo</button>`:''}</div>`};
+const remCard=r=>`<div class="card" style="border-left:6px solid ${r.per==='io'?'#B0123B':'#E0A100'}"><div class="meta">${ic(r.tipo==='Farmaco'?'pill':'steth')} ${r.ora} · ${r.tipo}</div><h3>${esc(r.testo)}</h3><p>${r.per==='io'?'Per me':'Per '+esc(r.per)}</p></div>`;
+window.keepRem=()=>{const e=document.getElementById('rt');if(e)remTxt=e.value};
+AFTER.promemoria=()=>{document.getElementById('rt').value=remTxt};
+window.addRem=()=>{const t=document.getElementById('rt').value.trim();if(!t){toast('Scrivi cosa vuoi ricordare','alert');return}const r={testo:t,tipo:remTipo,data:document.getElementById('rd').value,ora:document.getElementById('ro').value,per:remPer};P().promemoria.push(r);calSel=r.data;remTxt='';save();render('promemoria');toast('Promemoria salvato')};
+
+SCR.storico=()=>`${bar('Storico visite')}<div class="body">${P().storico.map(s=>`<div class="card"><div class="meta">${ic('cal')} ${fmt(s.d)} ${s.new?'<span class="badge red">Prenotata</span>':''}</div><h3>${esc(s.v)}</h3><p>${esc(s.s)}</p>${s.fb!=null?`<p style="margin-top:6px;display:flex;align-items:center;gap:6px">${FACE(s.fb).replace('class="face"','class="face" style="width:22px;height:22px"')} Valutata</p>`:''}</div>`).join('')}</div>`;
+SCR.certificati=()=>`${bar('Certificati')}<div class="body">${P().certs.map(fileRow).join('')||'<p class="muted">Nessun certificato</p>'}<label class="drop" style="margin-top:16px">${ic('upload')}Carica un altro PDF<input type="file" accept="application/pdf" multiple hidden onchange="addFiles(this.files,P().certs,'certificati')"></label></div>`;
+window.P=P;
+
+SCR.cup=()=>`${bar('CUP')}<div class="body"><div class="ok"><div class="okic">${ic('hospital')}</div><p class="title">ReCUP Regione Lazio</p><p class="muted">Prenota, sposta o disdici visite ed esami del Servizio Sanitario Regionale. Servono ricetta elettronica, codice fiscale e tessera sanitaria.</p></div><a href="${SRC.recup}" target="_blank" rel="noopener" class="btn">Vai al sito del CUP ${ic('ext')}</a><a href="${SRC.prenotasmart}" target="_blank" rel="noopener" class="btn sec">Prenota Smart Lazio ${ic('ext')}</a><p class="note">Numero ReCUP: 06 99 39</p></div>`;
+
+let pq='',pv=null;
+SCR.prenotazione=()=>`${bar('Prenotazione')}<div class="search"><span>${ic('search')}</span><input id="pq" type="search" placeholder="Cerca visita o esame (es. cardio, eco, risonanza)" aria-label="Cerca visita o esame" oninput="pq=this.value;drawVis()"></div><div class="body" style="padding-top:8px"><div id="vl"></div></div>`;
+AFTER.prenotazione=()=>{document.getElementById('pq').value=pq;drawVis()};
+window.drawVis=()=>{const q=pq.trim().toLowerCase();const L=VISITE.filter(v=>v.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,'it'));const g={};L.forEach(v=>{const k=v[0].toUpperCase();(g[k]=g[k]||[]).push(v)});
+ document.getElementById('vl').innerHTML=(L.length?`<p class="muted" style="margin:4px 0 6px">${L.length} prestazioni${q?' trovate':' disponibili'}</p>`:'<p class="muted" style="margin-top:20px;text-align:center">Nessuna prestazione trovata. Prova con un\'altra parola.</p>')+Object.keys(g).map(k=>`<div class="letter">${k}</div>${g[k].map(v=>`<button class="vrow" onclick="pv='${v.replace(/'/g,"\\'")}';go('prenStrutt')"><span>${esc(v)}</span>${ic('chevr')}</button>`).join('')}`).join('')};
+SCR.prenStrutt=()=>`${bar('Scegli la struttura')}<div class="body"><span class="badge">${ic('steth')} Prestazione</span><p class="title" style="text-align:left;margin:8px 0 6px;font-size:22px">${esc(pv)}</p><div class="card" style="border-left:6px solid var(--info)"><p style="color:var(--ink)">${ic('info')} Le prenotazioni del Servizio Sanitario si fanno sul <b>CUP della Regione Lazio</b>. Serve la ricetta elettronica del medico, il codice fiscale e la tessera sanitaria.</p></div><p class="h2">Strutture che erogano la prestazione a Roma</p>${struttPer(pv).map(([n,a])=>`<div class="card"><h3>${esc(n)}</h3><p style="display:flex;gap:6px;align-items:center">${ic('pin')} ${esc(a)}, Roma</p><div class="row" style="margin-top:10px"><a class="btn" style="margin:0;min-height:44px;font-size:15px" href="${SRC.recup}" target="_blank" rel="noopener" onclick="pendingCup('${n.replace(/'/g,"\\'")}')">Prenota sul CUP ${ic('ext')}</a><a class="btn sec" style="margin:0;min-height:44px;font-size:15px;width:auto;padding:0 14px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+' '+a+' Roma')}" target="_blank" rel="noopener" aria-label="Apri in Google Maps">${ic('pin')}</a></div></div>`).join('')}</div>`;
+let pst=null;
+window.pendingCup=n=>{pst=n;setTimeout(()=>go('prenConf'),400)};
+SCR.prenConf=()=>`${bar('Conferma prenotazione')}<div class="body"><div class="ok"><div class="okic">${ic('hospital')}</div><p class="title">Hai prenotato sul CUP?</p><p class="muted">Abbiamo aperto il sito del CUP in una nuova scheda. Quando hai completato la prenotazione, inserisci data e ora: 4U salverà la conferma e ti ricorderà la visita.</p></div><div class="card"><h3>${esc(pv)}</h3><p>${esc(pst)}</p></div><div class="row"><div style="flex:1"><label class="lb" for="cd">Data</label><input class="in" id="cd" type="date" value="${ymd(addD(7))}"></div><div style="flex:1"><label class="lb" for="ch">Ora</label><input class="in" id="ch" type="time" value="10:30"></div></div><label class="lb" for="cc">Codice prenotazione (facoltativo)</label><input class="in" id="cc" placeholder="es. 2026RM0012345"><button class="btn" onclick="confPren()">Salva la conferma</button><a class="btn link" href="${SRC.recup}" target="_blank" rel="noopener">Riapri il sito del CUP</a></div>`;
+window.confPren=()=>{const p=P(),d=document.getElementById('cd').value,h=document.getElementById('ch').value,c=document.getElementById('cc').value.trim();p.storico.unshift({v:pv,s:pst,d,fb:null,new:1});p.promemoria.push({testo:`${pv} – ${pst}`,tipo:'Visita',data:d,ora:h,per:'io'});save();prenoSel={v:pv,st:pst,d,h,c};go('prenOk')};
+SCR.prenOk=()=>{const s=prenoSel;return `${bar('Prenotazione',{back:false})}<div class="body"><div class="ok"><div class="okic">${ic('check')}</div><p class="title">Prenotazione confermata</p></div><div class="card"><div class="meta">${ic('cal')} ${fmt(s.d)} alle ${s.h}</div><h3>${esc(s.v)}</h3><p>${esc(s.st)}</p>${s.c?`<p style="margin-top:6px">Codice CUP: <b style="color:var(--ink)">${esc(s.c)}</b></p>`:''}</div><p class="muted" style="text-align:center">Aggiunta ai promemoria e allo storico visite.</p><button class="btn" onclick="prenoSel={};go('home',null,{reset:true})">Torna alla home</button></div>`};
+Object.defineProperty(window,'prenoSel',{get:()=>prenoSel,set:v=>prenoSel=v});
+
+SCR.prevenzione=()=>{const f=P().fascia;return `${bar('Prevenzione e profilassi')}<div class="body"><p class="muted" style="margin-bottom:12px">${ic('pin')} Iniziative vicino a te · Roma</p>${PREV.filter(e=>e.f.includes(f)).map(e=>`<div class="card"><div class="meta">${ic('cal')} ${dayLbl(e.d)} · ore ${e.h}</div><h3>${e.t}</h3><p>${e.l}</p><p style="margin-top:6px">${e.info}</p><a class="src" href="${e.src}" target="_blank" rel="noopener">Fonte ufficiale ${ic('ext')}</a></div>`).join('')}<p class="note">Programmi e strutture reali (Ministero della Salute, Regione Lazio, ASL Roma). Giorni e orari dimostrativi.</p></div>`};
+
+SCR.medico=()=>{const p=P();return `${bar('Medico di base')}<div class="body"><div class="doc"><div class="av">MB</div><div><h3>${MEDICO.nome}</h3><p class="muted" style="display:flex;gap:6px;align-items:center">${ic('mail')} ${MEDICO.mail}</p><p class="muted">${MEDICO.studio}</p><p class="muted">${MEDICO.orari}</p></div></div>
+ <p class="h2">Messaggi</p>${p.msgs.map(m=>`<div class="msg ${m.me?'me':'ai'}" style="margin:0 ${m.me?'0 8px auto':'auto 8px 0'};max-width:90%">${esc(m.t)}<div style="font-size:12px;opacity:.75;margin-top:4px">${fmt(m.d)}</div></div>`).join('')}
+ <label class="lb" for="mt">Scrivi al tuo medico</label><textarea class="in" id="mt" placeholder="Scrivi qui il tuo messaggio…"></textarea><button class="btn" onclick="sendMed()">${ic('send')} Invia</button></div>`};
+window.sendMed=()=>{const t=document.getElementById('mt').value.trim();if(!t){toast('Scrivi un messaggio','alert');return}P().msgs.push({me:1,t,d:ymd(today)});save();render('medico');toast('Messaggio inviato')};
+
+SCR.vaccini=()=>`${bar('Vaccinazioni')}<div class="body"><p class="muted" style="margin-bottom:12px">Calendario per: <b>${FASCE[P().fascia].join(' ')}</b></p><div class="grid2"><button class="tile hl" onclick="go('vaxList','obb')"><span class="ic">${ic('alert')}</span>VACCINAZIONE OBBLIGATORIA</button><button class="tile" onclick="go('vaxList','prev')"><span class="ic">${ic('shield')}</span>VACCINAZIONE PREVENTIVA</button></div></div>`;
+SCR.vaxList=t=>`${bar(t==='obb'?'Obbligatorie':'Preventive')}<div class="body">${VAX[P().fascia][t].map(([a,b])=>`<div class="card"><div class="meta">${ic('syringe')} ${t==='obb'?'Obbligatoria':'Raccomandata'}</div><h3>${a}</h3><p>${b}</p></div>`).join('')}<p class="note">Fonti: <a class="src" href="${SRC.aifa}" target="_blank" rel="noopener">AIFA – L. 119/2017</a> · <a class="src" href="${SRC.iss}" target="_blank" rel="noopener">ISS – Calendario vaccinale</a></p></div>`;
+
+SCR.zona=()=>{const m=MUN.find(x=>x[0]===munSel);return `${bar('Segui la tua zona')}<div class="body"><div id="map"></div><p class="muted" style="margin-bottom:8px">Seleziona il tuo Municipio</p><div class="mun">${MUN.map(x=>`<button data-k="${x[0]}" class="${munSel===x[0]?'on':''}" aria-pressed="${munSel===x[0]}" onclick="selMun('${x[0]}')">${x[0]} · ${x[1]}</button>`).join('')}</div><div id="ev">${m?evList(m):''}</div></div>`};
+const gmaps=(a,b)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', '+b+', Roma');
+function evList(m){return `<p class="h2">Eventi sociali · Municipio ${m[0]} ${m[1]}</p>`+m[4].map((e,i)=>`<div class="card"><div class="meta">${ic('cal')} ${dayLbl(i*2)} · ore ${['10:00','16:30','18:00'][i]}</div><h3>${e[0]}</h3><p style="display:flex;gap:6px;align-items:center">${ic('pin')} ${e[1]}</p><div class="row" style="margin-top:8px;gap:16px"><button class="src" style="border:0;background:none;cursor:pointer;padding:0" onclick="focusEv('${m[0]}',${i})">Vedi sulla mappa</button><a class="src" href="${gmaps(e[1],m[1])}" target="_blank" rel="noopener">Indicazioni ${ic('ext')}</a><a class="src" href="${e[2]}" target="_blank" rel="noopener">Fonte ${ic('ext')}</a></div></div>`).join('')+`<p class="note">Luoghi reali di Roma Capitale. Date e orari dimostrativi.</p>`}
+let map=null,leafReq=0,mk={},useSvg=false;
+window.selMun=k=>{munSel=k;const m=MUN.find(x=>x[0]===k);if(!document.getElementById('ev'))return;document.querySelectorAll('.mun button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.getElementById('ev').innerHTML=evList(m);if(map&&!useSvg){const b=L.latLngBounds(m[4].map(e=>[e[3],e[4]]));map.flyToBounds(b.pad(.6),{maxZoom:14,duration:.8})}else drawSvgMap()};
+window.focusEv=(k,i)=>{const e=MUN.find(x=>x[0]===k)[4][i];document.getElementById('map').scrollIntoView({behavior:'smooth'});if(map&&!useSvg){map.flyTo([e[3],e[4]],15,{duration:.8});setTimeout(()=>mk[k+i]&&mk[k+i].openPopup(),850)}else{svgSel=k+i;drawSvgMap()}};
+const PINSVG=(c='#4A1D7A',s=30)=>`<svg width="${s}" height="${s*1.3}" viewBox="0 0 24 31"><path d="M12 30s10-9.5 10-17A10 10 0 002 13c0 7.5 10 17 10 17z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12.5" r="4" fill="#fff"/></svg>`;
+/* mappa di riserva disegnata (se le mappe online non sono raggiungibili) */
+let svgSel=null;
+function drawSvgMap(){const el=document.getElementById('map');if(!el)return;useSvg=true;const W=el.clientWidth||354,H=el.clientHeight||300;const x=l=>(l-12.25)/(12.68-12.25)*W,y=l=>(42.03-l)/(42.03-41.72)*H;
+ const tev=[[42.00,12.50],[41.96,12.49],[41.93,12.465],[41.915,12.47],[41.90,12.472],[41.89,12.476],[41.875,12.477],[41.86,12.47],[41.84,12.45],[41.82,12.42],[41.80,12.37],[41.76,12.30],[41.74,12.24]];
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;background:#EEF1E8"><rect x="0" y="${y(41.745)}" width="${x(12.33)}" height="${H}" fill="#BFE0F2"/><ellipse cx="${x(12.492)}" cy="${y(41.893)}" rx="${W*.33}" ry="${H*.34}" fill="none" stroke="#F5C96A" stroke-width="6"/><ellipse cx="${x(12.492)}" cy="${y(41.893)}" rx="${W*.33}" ry="${H*.34}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 0"/><path d="${tev.map((p,i)=>(i?'L':'M')+x(p[1]).toFixed(1)+' '+y(p[0]).toFixed(1)).join(' ')}" fill="none" stroke="#8CC6E7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ [['Villa Borghese',41.913,12.485],['Villa Pamphilj',41.886,12.448],['Caffarella',41.862,12.515]].forEach(p=>s+=`<circle cx="${x(p[2])}" cy="${y(p[1])}" r="9" fill="#CDE6C3"/>`);
+ s+=`<text x="${x(12.495)}" y="${y(41.893)}" font-size="12" font-weight="700" fill="#5A5068" text-anchor="middle" paint-order="stroke" stroke="#EEF1E8" stroke-width="4">Roma centro</text><text x="${x(12.268)}" y="${y(41.733)}" font-size="11" fill="#1D5FA8">Ostia</text>`;
+ MUN.forEach(m=>m[4].forEach((e,i)=>{const on=munSel===m[0],sel=svgSel===m[0]+i;s+=`<g style="cursor:pointer" onclick="selMun('${m[0]}')" transform="translate(${x(e[4])-(on?12:9)},${y(e[3])-(on?31:23)})">${PINSVG(on?'#B0123B':'#4A1D7A',on?24:18).replace('<svg','<svg x="0" y="0"')}</g>`;if(sel)s+=`<g><rect x="${Math.min(W-200,Math.max(4,x(e[4])-100))}" y="${Math.max(4,y(e[3])-80)}" width="196" height="44" rx="8" fill="#fff" stroke="#E3DCEC"/><text x="${Math.min(W-192,Math.max(12,x(e[4])-92))}" y="${Math.max(22,y(e[3])-62)}" font-size="12" font-weight="700" fill="#1C1426">${esc(e[0]).slice(0,30)}</text><text x="${Math.min(W-192,Math.max(12,x(e[4])-92))}" y="${Math.max(38,y(e[3])-46)}" font-size="11" fill="#5A5068">${esc(e[1]).slice(0,32)}</text></g>`}));
+ el.innerHTML=s+`</svg>`}
+AFTER.zona=()=>{const el=document.getElementById('map');map=null;mk={};useSvg=false;
+ if(!window.L){el.innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;background:var(--pll);color:var(--p);font-weight:700">Caricamento mappa di Roma…</div>';if(!leafReq){leafReq=1;const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>{if(document.getElementById('map'))AFTER.zona()};s.onerror=()=>{leafReq=2;drawSvgMap()};document.head.appendChild(s);setTimeout(()=>{if(!window.L)drawSvgMap()},5000)}else drawSvgMap();return}
+ el.innerHTML='';map=L.map('map',{zoomControl:true,attributionControl:true}).setView([41.89,12.49],11);let failed=0;
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19}).on('tileerror',()=>{if(++failed>2&&map){map.remove();map=null;drawSvgMap()}}).addTo(map);
+ const icon=L.divIcon({className:'',html:PINSVG(),iconSize:[30,39],iconAnchor:[15,39],popupAnchor:[0,-34]});
+ MUN.forEach(m=>m[4].forEach((e,i)=>{mk[m[0]+i]=L.marker([e[3],e[4]],{icon,title:e[0]}).addTo(map).bindPopup(`<b style="font-family:inherit">${esc(e[0])}</b><br>${esc(e[1])}<br><span style="color:#5A5068">Municipio ${m[0]} · ${m[1]}</span><br><a href="${gmaps(e[1],m[1])}" target="_blank" rel="noopener" style="color:#4A1D7A;font-weight:700">Indicazioni stradali</a>`).on('click',()=>{munSel=m[0];document.querySelectorAll('.mun button').forEach(b=>b.classList.toggle('on',b.dataset.k===m[0]));document.getElementById('ev').innerHTML=evList(m)})}));
+ setTimeout(()=>map&&map.invalidateSize(),150);if(munSel)setTimeout(()=>selMun(munSel),300)};
+
+const FL=['Pessima','Scarsa','Nella media','Buona','Ottima'];
+SCR.feedback=()=>{const p=P();const items=[...p.storico.map(s=>s.v+' – '+s.s),...PREV.slice(0,3).map(e=>e.t)];const s=fbSel;
+ if(s.done)return `${bar('Feedback')}<div class="body"><div class="ok"><div class="okic">${ic('heart')}</div><p class="title">Grazie!</p><p class="muted">La tua valutazione aiuta a migliorare i servizi sanitari.</p></div><button class="btn" onclick="fbSel={};go('home',null,{reset:true})">Torna alla home</button></div>`;
+ return `${bar('Feedback')}<div class="body"><label class="lb" for="fbi" style="margin-top:0">Cosa vuoi valutare?</label><select class="in" id="fbi" onchange="fbSel.i=this.value">${items.map(i=>`<option ${s.i===i?'selected':''}>${esc(i)}</option>`).join('')}</select><p class="h2">Come è andata?</p><div class="faces" role="radiogroup">${[0,1,2,3,4].map(i=>`<button class="${s.v===i?'on':''}" role="radio" aria-checked="${s.v===i}" onclick="fbSel.v=${i};fbSel.i=document.getElementById('fbi').value;render('feedback')">${FACE(i)}${FL[i]}</button>`).join('')}</div><label class="lb" for="fbc">Commento (facoltativo)</label><textarea class="in" id="fbc" placeholder="Raccontaci la tua esperienza"></textarea><button class="btn" ${s.v==null?'disabled':''} onclick="P().fb.push({...fbSel});save();fbSel.done=1;render('feedback')">Invia valutazione</button>
+ ${p.fb.length?`<p class="h2">Le tue valutazioni</p>${p.fb.map(f=>`<div class="card"><div class="meta">${FACE(f.v).replace('class="face"','class="face" style="width:22px;height:22px"')} ${FL[f.v]}</div><p>${esc(f.i)}</p></div>`).join('')}`:''}</div>`};
+Object.defineProperty(window,'fbSel',{get:()=>fbSel,set:v=>fbSel=v});
+
+/* variabili usate negli onclick inline */
+['ageSel','accSub','spidProv','draft','calM','calY','calSel','remPer','remTipo','chatLog','S','stack','munSel','nmTmp','pq','pv','pst'].forEach(n=>Object.defineProperty(window,n,{get:()=>eval(n),set:v=>eval(n+'=v')}));
+window.ic=ic;window.save=save;
+
+/* ================= AVVIO ================= */
+showSplash();
+if(!S.profiles.length)go('eta',null,{reset:true});else go('seleziona',null,{reset:true});
+}
+</script>
+</body>
+</html>
